@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.conf
+*.key
+*.crt
+*.pem
+*.tar*
+local/
+.env
+*.bak
