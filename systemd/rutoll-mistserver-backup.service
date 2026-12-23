@@ -1,0 +1,6 @@
+[Unit]
+Description=Validate and back up MistServer configuration
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/local/sbin/rutoll-mistserver-backup

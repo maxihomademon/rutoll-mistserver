@@ -1,0 +1,29 @@
+[Unit]
+Description=RUTOLL MistServer Watchdog 1.1.0
+After=network-online.target rutoll-mistserver.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I -B -u /opt/rutoll-mistserver-watchdog/watchdog.py
+Restart=always
+RestartSec=10
+StateDirectory=rutoll-mistserver-watchdog
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+LockPersonality=yes
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target

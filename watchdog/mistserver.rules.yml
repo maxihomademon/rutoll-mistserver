@@ -1,0 +1,39 @@
+groups:
+  - name: rutoll-mistserver
+    rules:
+      - alert: MistWatchdogUnavailable
+        expr: up{job="rutoll-mistserver-example"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: 'ПВП example. Watchdog недоступен на {{ $labels.instance }}'
+      - alert: MistWatchdogPollFailed
+        expr: (rutoll_mist_api_up == 0) or (time() - rutoll_mist_last_success_timestamp_seconds > 180)
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: 'Нет свежих данных MistServer на {{ $labels.instance }}'
+      - alert: MistCameraDown
+        expr: (rutoll_mist_stream_up == 0) and on(job,instance) (rutoll_mist_api_up == 1) and on(job,instance) (time() - rutoll_mist_last_success_timestamp_seconds < 180)
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: 'Нет потока {{ $labels.stream }} ({{ $labels.ip }})'
+      - alert: MistCameraResetLimit
+        expr: rutoll_mist_resets_last_hour >= 3
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: 'Три сброса за час для {{ $labels.stream }}'
+      - alert: MistSharedMemoryLow
+        expr: rutoll_mist_shm_available_bytes / rutoll_mist_shm_total_bytes < 0.15
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: 'На {{ $labels.instance }} свободно менее 15% /dev/shm'
+      - alert: MistProcessBlocked
+        expr: (rutoll_mist_blocked > 0) or (rutoll_mist_zombies > 0)
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: 'Есть процессы MistServer в D или Z на {{ $labels.instance }}'

@@ -1,0 +1,8 @@
+# Добавить как элемент существующего списка scrape_configs
+- job_name: rutoll-mistserver-example
+  scrape_interval: 30s
+  scrape_timeout: 8s
+  static_configs:
+    - targets: ['192.0.2.49:9417']
+      labels:
+        pvp: 'example'

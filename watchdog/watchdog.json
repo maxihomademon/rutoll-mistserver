@@ -1,0 +1,17 @@
+{
+  "mist_config": "/etc/mistserver.conf",
+  "api_port": 4242,
+  "listen": "127.0.0.1",
+  "port": 9417,
+  "allow_clients": ["127.0.0.1/32"],
+  "camera_networks": ["192.0.2.0/24"],
+  "auto_recover": false,
+  "recover_stalled": false,
+  "interval": 60,
+  "failures": 3,
+  "tcp_timeout": 3,
+  "verify_after": 30,
+  "max_per_hour": 3,
+  "parallel": 2,
+  "exclude": []
+}

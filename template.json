@@ -1,0 +1,101 @@
+{
+  "auto_push": null,
+  "bandwidth": {
+    "exceptions": [
+      "::1",
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "192.168.0.0/16",
+      "172.16.0.0/12"
+    ]
+  },
+  "config": {
+    "accesslog": "LOG",
+    "controller": {
+      "interface": "127.0.0.1",
+      "port": 4242,
+      "username": null
+    },
+    "defaultStream": null,
+    "prometheus": "",
+    "protocols": [
+      {
+        "connector": "HTTP"
+      },
+      {
+        "connector": "HLS"
+      },
+      {
+        "connector": "DTSC"
+      },
+      {
+        "connector": "RTMP"
+      },
+      {
+        "connector": "RTSP"
+      },
+      {
+        "connector": "MP4"
+      },
+      {
+        "connector": "CMAF"
+      },
+      {
+        "connector": "TS"
+      },
+      {
+        "connector": "FLV"
+      },
+      {
+        "connector": "JSON"
+      },
+      {
+        "cert": "/etc/mistserver-webrtc/webrtc.crt",
+        "connector": "WebRTC",
+        "jitterlog": false,
+        "key": "/etc/mistserver-webrtc/webrtc.key",
+        "mergesessions": true,
+        "nackdisable": false,
+        "nolocal": false,
+        "noresolve": false,
+        "packetlog": false,
+        "port": 18203,
+        "preferredaudiocodec": "opus,ALAW,ULAW",
+        "preferredvideocodec": "H264,VP8,VP9,AV1"
+      }
+    ],
+    "serverid": null,
+    "sessionInputMode": 15,
+    "sessionOutputMode": 15,
+    "sessionStreamInfoMode": 1,
+    "sessionUnspecifiedMode": 0,
+    "sessionViewerMode": 14,
+    "tknMode": 15,
+    "triggers": null,
+    "trustedproxy": [],
+    "weights": {
+      "abr": 20,
+      "bw": 20,
+      "control": 20,
+      "cpu_server": 20,
+      "cpu_viewer_batt": 100,
+      "cpu_viewer_pwrd": 60,
+      "latency": 50,
+      "permissibility": 20,
+      "recovery": 80,
+      "stability": 50,
+      "ttff": 50
+    }
+  },
+  "extwriters": null,
+  "jwks": null,
+  "push_settings": {
+    "maxspeed": 0,
+    "wait": 3
+  },
+  "streamkeys": null,
+  "ui_settings": {
+    "streams_pagesize": 100
+  },
+  "variables": null
+}
